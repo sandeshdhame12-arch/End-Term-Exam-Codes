@@ -1,0 +1,57 @@
+SECTION A
+Problem 2:(Dynamic Programming) Coin Change(Minimum Coins)
+
+Code:
+def coin_change(coins, amount):
+    dp = [float('inf')] * (amount + 1)
+
+    dp[0] = 0
+
+    for i in range(1, amount + 1):
+        for coin in coins:
+            if coin <= i:
+                dp[i] = min(dp[i], 1 + dp[i - coin])
+
+    if dp[amount] == float('inf'):
+        return -1
+
+    return dp[amount]
+
+
+SECTION B
+Problem 3: (File Handling) Hyphenated Date Extractor
+
+# Input
+coins = list(map(int, input("Enter coin denominations: ").split()))
+amount = int(input("Enter the amount: "))
+
+# Output
+result = coin_change(coins, amount)
+
+if result == -1:
+    print("Amount cannot be formed")
+else:
+    print("Minimum coins required:", result)
+
+
+Problem 3:
+import re
+
+# Read the text file
+with open("input.txt", "r") as file:
+    text = file.read()
+
+# Regular expression to find dates in DD-MM-YYYY format
+pattern = r'\b\d{2}-\d{2}-\d{4}\b'
+
+# Extract all dates
+dates = re.findall(pattern, text)
+
+# Display the dates
+print("Dates found in the file:")
+
+if dates:
+    for date in dates:
+        print(date)
+else:
+    print("No dates found.")
